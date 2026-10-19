@@ -86,18 +86,8 @@ The daemon operates in fixed time quanta (`TSLICE_ms`) using the following seque
 
 ---
 
-## 5. Timing & Performance Metrics
 
-All metrics are tracked using discrete quantum counter values (`qcount`):
-
-* **Completion Time** = $\max(1, \text{finish\_q} - \text{admit\_q})$
-* **Wait Time** = $\text{Completion Time} - \text{ran\_q}$
-
-> *Note: `ran_q` represents the total number of time slices during which the job was actively assigned a CPU.*
-
----
-
-## 6. Process Shutdown & Edge Cases
+## 5. Process Shutdown & Edge Cases
 
 * **Normal Termination (`exit` / Ctrl-D):** The shell closes the `submit pipe`. The daemon completes all queued jobs, writes performance metrics to the `result pipe`, and exits cleanly.
 * **Forced Termination (Double Ctrl-C):** First `Ctrl-C` initiates a graceful shutdown request. A second `Ctrl-C` sends `SIGTERM` to the daemon, which issues `SIGKILL` to active jobs and flags them with `*` in the summary table.
@@ -109,7 +99,7 @@ All metrics are tracked using discrete quantum counter values (`qcount`):
 
 ---
 
-## 7. Assumptions & Limitations
+## 6. Assumptions & Limitations
 
 * **Platform Constraints:** Requires Linux-specific API support (`pipe2`, `clock_nanosleep`, `prctl`).
 * **Single-Threaded Jobs:** Assumes user programs do not spawn child sub-processes.
