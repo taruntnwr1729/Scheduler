@@ -59,7 +59,6 @@
 
 #include "SimpleScheduler.h"
 
-/* ======================================================================== */
 /* Tracing                                                                   */
 /* ======================================================================== */
 static int g_trace = 0;
@@ -70,7 +69,7 @@ static int g_trace = 0;
             fprintf(stderr, "[scheduler] " fmt "\n", ##__VA_ARGS__);         \
     } while (0)
 
-/* ======================================================================== */
+
 /* FIFO ready queue                                                          */
 /* ======================================================================== */
 void queue_init(job_queue_t *q)
@@ -108,7 +107,7 @@ int queue_at(const job_queue_t *q, int position)
     return q->items[(q->head + position) % MAX_JOBS];
 }
 
-/* ======================================================================== */
+
 /* IPC: shared memory creation / destruction (shell side)                    */
 /* ======================================================================== */
 shared_state_t *ipc_create(int ncpu, unsigned long tslice_ms)
@@ -169,7 +168,7 @@ void ipc_destroy(shared_state_t *shm)
         perror("SimpleShell: munmap");
 }
 
-/* ======================================================================== */
+
 /* Shell-side helpers: start / talk to / stop the daemon                     */
 /* ======================================================================== */
 pid_t scheduler_start(shared_state_t *shm)

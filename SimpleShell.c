@@ -1,10 +1,5 @@
 /*
  * SimpleShell.c
- *
- * Usage:  ./SimpleShell <NCPU> <TSLICE>
- *           NCPU   - number of CPU resources (jobs that run simultaneously)
- *           TSLICE - time quantum in milliseconds
- *
  * Responsibilities of the shell:
  *   1. validate the command line,
  *   2. create the shared memory (IPC) and start the SimpleScheduler daemon,
@@ -42,7 +37,6 @@ static void on_quit_signal(int sig)
 
 /* ------------------------------------------------------------------------ */
 /* Argument parsing                                                          */
-/* ------------------------------------------------------------------------ */
 
 /* Strictly parse a decimal integer in [lo, hi]; returns 0 on success. */
 static int parse_long(const char *s, long lo, long hi, long *out)
@@ -73,7 +67,7 @@ static int install_quit_handlers(void)
     return 0;
 }
 
-/* ------------------------------------------------------------------------ */
+
 /* Command handling                                                          */
 /* ------------------------------------------------------------------------ */
 
@@ -145,7 +139,7 @@ static int run_command(shared_state_t *shm, pid_t sched, char *line)
     return 0;
 }
 
-/* ------------------------------------------------------------------------ */
+
 /* Metrics report                                                            */
 /* ------------------------------------------------------------------------ */
 
@@ -220,7 +214,6 @@ static void print_metrics(shared_state_t *shm)
     printf("%s\n", sep);
 }
 
-/* ------------------------------------------------------------------------ */
 /* main                                                                      */
 /* ------------------------------------------------------------------------ */
 int main(int argc, char **argv)
